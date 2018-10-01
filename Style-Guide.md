@@ -63,3 +63,5 @@ In[1]:= toCamelCase[str_String] :=
 Always put code that is included inline in a sentence between backticks: writing \`PrimeQ/@Range[20]\` renders as `PrimeQ/@Range[20]`.
 Only short pieces of code should be inlined. For example, `PrimeQ/@Range[20]` is ok, but `toCamelCase[str_String] := StringJoin[Capitalize[ToLowerCase[StringSplit[str]]]]` is too long. 
 
+## Authorship
+If you author an article, feel free to add a byline. If you add significantly to an article with a byline, feel free to add your name to the byline. Neither is required. 
