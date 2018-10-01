@@ -34,7 +34,7 @@ In this wiki and related resources, a _W Language_ is a language with the syntax
         * Operators
             * Variadic forms
             * Operators with a built-in meaning
-            * [[List of all operators with precedence, associativity, affix, and arity|OperatorTable.html]]
+            * [List of all operators with precedence, associativity, affix, and arity](https://rawgit.com/wiki/WLTools/LanguageSpec/OperatorTable.html)
             * Two-dimensional "operators"
             * `FullForm` (S-expressions)
         * Formatting and whitespace
