@@ -14,7 +14,16 @@ Note that Mathematica makes use of Unicode code points that do not represent the
 
 ## Mathematical Typesetting
 
-GitHub refuses to support mathematical notation. A workaround is to use a Jupyter Notebook which GitHub will happy to render complete with mathematics.
+GitHub refuses to support mathematical notation. A workaround is to use a Jupyter Notebook which GitHub will happily render complete with mathematics.
+
+## Formal Grammars
+
+We express formal grammars in the usual syntax of Flex and Bison but allow regular expressions to be included within productions. Even so, we may capitalize purely lexical rules as is tradition. Productions end with a semicolon. Following ANTLR4 syntax, productions that can only appear within another production may be marked with `fragment`. This can make complicated productions easier to read while communicating that the `fragment` cannot appear on its own. Thus, a simplified example might be:
+
+```bison
+fragment DIGIT : [0-9];
+DecimalNumber : DIGIT+ '.' DIGIT*;
+```
 
 ## Code Style Guide
 
@@ -38,7 +47,14 @@ In[1]:= StringJoin[Capitalize[ToLowerCase[StringSplit["my list"]]]]
 Out[1]= "MyList"
 ```
 
-It is often useful to write the output of an evaluation differently from how Mathematica would display it by default. In the example above, `"MyList"` is written within double quotes, i.e. in `InputForm`, to make it clear that the result is a string. It is not necessary to write `Out[4]//InputForm= "MyList"` in these cases.
+An alternative to the above is to place the expected output of the expression in a code comment immediately below the expression. This has the disadvantage that the output is not syntax highlighted.
+
+```mma
+StringJoin[Capitalize[ToLowerCase[StringSplit["my list"]]]]             
+(* "MyList" *)
+```
+
+It is often useful to write the output of an evaluation differently from how Mathematica would display it by default. In the examples above, `"MyList"` is written within double quotes, i.e. in `InputForm`, to make it clear that the result is a string. It is not necessary to write `Out[4]//InputForm= "MyList"` in these cases.
 
 GFM does not word-wrap WL code. For long lines of code, adding a linebreak improves readability and prevents an ugly scrollbar from appearing in the code block. Indent the continuation to make it clear that it is a continuation of the expression.
 
