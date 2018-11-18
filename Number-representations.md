@@ -1,14 +1,3 @@
-<style>
-.compatibility:before {
-    content: "\00BB";
-    margin-right: 6px;
-}
-.compatibility {
-    color: red;
-}
-</style>
-
-
 # Number Representations
 
 Wolfram Language has a curiously flexible syntax for number literals. We will build up a grammar for number literals from their constituent syntactic parts.
@@ -38,7 +27,7 @@ The sign of a number, that is, whether the number is positive, zero, or negative
 
 The exception to this rule applies not to number literals but rather to the decorations on number literals: the precision, accuracy, and exponent all accept an optional `+` or `-`.
 
-<span class="compatibility">Mathematica only accepts the ASCII `-` character in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms.</span>
+<span class="compatibility">[[Caution.svg]] Mathematica only accepts the ASCII `-` character in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms.</span>
 
 ### Digits
 
