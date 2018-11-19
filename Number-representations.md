@@ -269,7 +269,11 @@ numberLiteral
 
 ## A Regular Expression Accepting Number Literals
 
-TODO: Attempt this. 
+The following regular expression matches all Wolfram Language number literals. However, if a base is specified, it does not require that the given digits are compatible with the base, but those are the only invalid strings it accepts.
+
+```javascript
+((([2-9]|[1-2]\d|[3][0-5])\^\^(\w*\.\w+|\w+\.\w*|\w+))|(\d*\.\d+|\d+\.\d*|\d+))((``(\+|-)?(\d*\.\d+|\d+\.\d*|\d+))|(`((\+|-)?(\d*\.\d+|\d+\.\d*|\d+))?))?(\*\^(\+|-)?\d+)?
+```
 
 <hr>
 
