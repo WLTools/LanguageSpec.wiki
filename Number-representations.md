@@ -6,15 +6,19 @@ Wolfram Language has a curiously flexible syntax for number literals. We will bu
 
 - [Number Representations](#number-representations)
 	- [Syntax](#syntax)
-		- [The Sign of a Number Literal](#the-sign-of-a-number-literal)
+		- [Signs in a Number Literal](#signs-in-a-number-literal)
 		- [Digits](#digits)
 		- [Numbers in a specified base](#numbers-in-a-specified-base)
 			- [Examples](#examples)
 			- [Non Examples](#non-examples)
 		- [Specifying numeric precision and accuracy.](#specifying-numeric-precision-and-accuracy)
-	- [Semantics](#semantics)
-		- [Integers (`Integer`)](#integers-integer)
-		- [Approximate Numbers (`Real`)](#approximate-numbers-real)
+			- [Examples](#examples)
+			- [Non Examples](#non-examples)
+		- [Scientific Form / Scientific Notation](#scientific-form-scientific-notation)
+			- [Examples](#examples)
+			- [Non Examples](#non-examples)
+	- [Complete Number Representation](#complete-number-representation)
+	- [A Regular Expression Accepting Number Literals](#a-regular-expression-accepting-number-literals)
 
 <!-- /TOC -->
 
@@ -25,9 +29,9 @@ Wolfram Language has a curiously flexible syntax for number literals. We will bu
 
 The sign of a number, that is, whether the number is positive, zero, or negative, is manifestly intrinsic to the semantics of the number. However, a number's sign, when given explicitly, is treated syntactically as an operator. Indeed, there are several operators effecting the sign of a number: `Minus`, `UnaryPlus`, `PlusMinus`, and `MinusPlus`. These operators may even be nested arbitrarily, as in the expression `-+7`. Thus, treating a negative sign in, say, `-7` as an operator is syntactically the more consistent alternative. As a consequence, all number literals in Wolfram Language are necessarily nonnegative according to this spec.
 
-The exception to this rule applies not to number literals but rather to the decorations on number literals: the precision, accuracy, and exponent all accept an optional `+` or `-`.
+The exception to this rule applies not to number literals but rather to the decorations on number literals: the precision, accuracy, and exponent all accept a single (unnested) optional `+` or `-`.
 
-<span class="compatibility">[[Caution.svg | height=64px]] Mathematica only accepts the ASCII `-` character in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms.</span>
+<span class="compatibility">[[Caution.svg | height=32px]] Mathematica only accepts the ASCII `-` character in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms. This spec requires complying implementations to accept the ASCII `-` in number literal decorations. However, implementations may also accept Unicode `Minus` anywhere an ASCII `-` may appear.</span>
 
 ### Digits
 
@@ -131,6 +135,8 @@ numberLiteralPrecision
 
 Note that if a sign is given for precision, it must be followed by a `DecimalNumber`.
 
+<span class="compatibility">[[Caution.svg | height=32px]] Mathematica's `Precision` and `Accuracy` functions return `∞`. However, `∞` cannot be used in a number literal.</span>
+
 
 #### Examples
 
@@ -178,6 +184,12 @@ Note that if a sign is given for precision, it must be followed by a `DecimalNum
 
 2`-
 (* Syntax::tsntxi: "2.^-" is incomplete; more input is needed. *)
+
+3`\[Infinity] (* Interpreted as 3.0 * \[Infinity] *)
+(* ∞ *)
+
+3``\[Infinity] (* WARNING: Crashes command line interface leaving zombie kernel running at 100% of CPU. *)
+(* $CharacterEncoding::utf8: The byte sequence {249} could not be interpreted as a character in the UTF-8 character encoding. *)
 ```
 
 ### Scientific Form / Scientific Notation
@@ -195,9 +207,54 @@ Observe that
 1. This form does not contain `DecimalNumber` but rather `DIGITS`, which is a string of digits in base 10.
 2. The `*^` must be followed by `DIGITS`.
 
-TODO: Examples and Non Examples
+#### Examples
+
+```mathematica
+3.98`5*^3
+(* 3980.0 *)
+
+16^^dead.beef``4*^-3
+(* 13.9174 *)
+
+0.0000000001*^10
+(* 1. *)
+
+35^^small*^-10 // InputForm
+(* 6139108/394078193359375 *)
+
+10000000000*^-10
+(* 1 *)
+```
+
+#### Non Examples
+
+```mathematica
+1.0*^1.9 (* Parsed by FE as (1.0*^1)*0.9. *)
+(* General::ifexp: The exponent 1.9 is not an integer.
+Syntax::sntxb: Expression cannot begin with "1.0*^1.9". *)
+
+3*^\[Minus]1 (* FE message vs. command line message. *)
+(* Syntax::tsntxi: "3.^\[Minus]1" is incomplete; more input is needed. *)
+(* Syntax::sntxb: Expression cannot begin with "3*^\[Minus]1". *)
+
+3.98*^3`5 (* FE message vs. command line message. *)
+(* Syntax::tsntxi: "3.98*10^3`5" is incomplete; more input is needed. *)
+(* Syntax::sntxf: "3.98*^3" cannot be followed by "`5". *)
+
+16^^dead.beef*^-3``4 (* FE message vs. command line message. *)
+(* Syntax::tsntxi: "16^^dead.beef*^-3``4" is incomplete; more input is needed. *)
+(* Syntax::sntxf: "16^^dead.beef*^-3" cannot be followed by "``4". *)
+
+1*^\[Infinity] (* FE message vs. command line message. *)
+(* Syntax::sntxb: Expression cannot begin with "1*^\[Infinity]". *)
+(* Syntax::tsntxi: "1.^\[Infinity]" is incomplete; more input is needed. *)
+```
+
+
 
 ## Complete Number Representation
+
+We combine the grammar components defined above to obtain the final grammar production for number literals.
 
 ```antlr
 numberLiteral
@@ -206,11 +263,13 @@ numberLiteral
 	;
 ```
 
-## Semantics
+<span class="compatibility">[[Caution.svg | height=32px]] Mathematica automatically interprets number literals, discarding the original input form in most cases. Consequently, there is no `FullForm` representation of number literals. One cannot extract, for example, the base of a number. Implementations may emulate Mathematica's behavior or maintain the input representation of a number literal.</span>
 
-### Integers (`Integer`)
+<span class="compatibility">[[Caution.svg | height=32px]] Mathematica does not allow any whitespace whatsoever within a number literal expression.</span>
 
-### Approximate Numbers (`Real`)
+## A Regular Expression Accepting Number Literals
+
+TODO: Attempt this. 
 
 <hr>
 

@@ -53,6 +53,7 @@ We invite contributions from anyone. Please read the [[Style Guide]] first. A go
             * [[Options]]
         * [[Evaluation]]
         * [[Types]]
+            - [[Number literal semantics]]
         * [[Messages]]
         * [[Homoiconicity]]
     * [[Built-in Functions / Standard Library|Standard Library]]
