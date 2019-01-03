@@ -31,7 +31,7 @@ The sign of a number, that is, whether the number is positive, zero, or negative
 
 The exception to this rule applies not to number literals but rather to the decorations on number literals: the precision, accuracy, and exponent all accept a single (unnested) optional `+` or `-`.
 
-<span class="compatibility">[[Caution.svg | height=32px]] Mathematica only accepts the ASCII `-` character in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms. This spec requires complying implementations to accept the ASCII `-` in number literal decorations. However, implementations may also accept Unicode `Minus` anywhere an ASCII `-` may appear.</span>
+<span class="compatibility">[[Caution.svg | height=32px]] Mathematica only accepts the ASCII `-` character and its character code synonyms `\:002d` and `\.2d` in number literal forms. The Unicode character form `\:2212`, named character `\[Minus]`, and corresponding Unicode literal `−` (which renders identically to ASCII `-`) are not allowed within number literal forms. This spec requires complying implementations to accept the ASCII `-` in number literal decorations. However, implementations may also accept Unicode `Minus` anywhere an ASCII `-` may appear. (There is no Unicode equivalent to `+` that Mathematica recognizes, so `+` does not have this issue.)</span>
 
 ### Digits
 
@@ -123,7 +123,7 @@ The output in the non examples above are those given by Mathematica v11.3.0. Imp
 
 ### Specifying numeric precision and accuracy.
 
-Precision and accuracy are related concepts in Wolfram Language. See the section *Semantics* for a detailed discussion. A number literal may either specify a precision or an accuracy, but not both. A single backtick `` ` `` after a number specifies _machine precision_. A number followed by a single backtick and a `DecimalNumber` specifies a precision of `DecimalNumber`. A precision or accuracy specifier must appear before a scientific form multiplier.
+Precision and accuracy are related concepts in Wolfram Language. See the section *index.md* for a detailed discussion. A number literal may either specify a precision or an accuracy, but not both. A single backtick `` ` `` after a number specifies _machine precision_. A number followed by a single backtick and a `DecimalNumber` specifies a precision of `DecimalNumber`. A precision or accuracy specifier must appear before a scientific form multiplier.
 
 ```antlr
 fragment
@@ -213,7 +213,7 @@ Observe that
 3.98`5*^3
 (* 3980.0 *)
 
-16^^dead.beef``4*^-3
+16^^dead.beef``+4*^-3
 (* 13.9174 *)
 
 0.0000000001*^10
@@ -269,11 +269,60 @@ numberLiteral
 
 ## A Regular Expression Accepting Number Literals
 
-The following regular expression matches all Wolfram Language number literals. However, if a base is specified, it does not require that the given digits are compatible with the base, but those are the only invalid strings it accepts.
+The following regular expression matches all Wolfram Language number literals without special character input forms. However, if a base is specified, it does not require that the given digits are compatible with the base, but those are the only invalid strings it accepts.
 
 ```javascript
 ((([2-9]|[1-2]\d|[3][0-5])\^\^(\w*\.\w+|\w+\.\w*|\w+))|(\d*\.\d+|\d+\.\d*|\d+))((``(\+|-)?(\d*\.\d+|\d+\.\d*|\d+))|(`((\+|-)?(\d*\.\d+|\d+\.\d*|\d+))?))?(\*\^(\+|-)?\d+)?
 ```
+
+## Additional Examples and Non Examples
+
+### Using special character input forms
+
+#### Examples
+
+```mathematica
+4\.2b5 (* ASCII plus is 0x2B. *)
+(* 9 *)
+
+4\:002b5
+(* 9 *)
+
+4\.2d6 (* ASCII minus is 0x2D. *)
+(* -2 *)
+
+4\:002d6
+(* -2 *)
+
+4*^\.2b01
+(* 40 *)
+
+4*^\:002b01
+(* 40 *)
+
+4``\.2b02
+(* 4.0 *)
+
+4``\.2b02
+(* 4.0 *)
+
+4`\.2b02
+(* 4.0 *)
+
+4`\.2b02
+(* 4.0 *)
+
+\.31\.36\.5e\.5e\.44\.65\.61\.64\.2e\.42\.65\.65\.66\.60\.60\.2b\.34\.2a^-3 (* 16^^Dead.Beef``+4*^-3 *)
+(* 13.9174 *)
+
+\:0031\:0036\:005e\:005e\:0044\:0065\:0061\:0064\:002e\:0042\:0065\:0065\:0066\:0060\:0060\:002b\:0034\:002a\:005e\:002d\:0033 (* 16^^Dead.Beef``+4*^-3 *)
+(* 13.9174 *)
+
+16^^\.66
+(* 15 *)
+```
+
+### Non Examples
 
 <hr>
 
